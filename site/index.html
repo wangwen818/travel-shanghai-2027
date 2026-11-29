@@ -1,15 +1,986 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>上海三日 · 2027 元旦 · 2 人行</title>
-<style>body{font-family:-apple-system,sans-serif;display:grid;place-items:center;min-height:80vh;margin:0;background:#f6f4ee;color:#333}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F3EC">
+<title>上海元旦三日 · 2027 · 2 人行</title>
+<style>
+  :root{
+    --bg:#F6F3EC; --panel:#FFFFFF; --panel2:#FBF8F0;
+    --ink:#211E1A; --ink2:#585349; --ink3:#8D8777;
+    --line:#E6E0D0; --accent:#B5622E; --accent-bg:#F1E3D6;
+    --star:#B5622E; --tk:#8D8777;
+    --land:#E9E4CE; --land-line:#CFC79F; --river:#BFDBE3;
+    --r2:#3E8E86; --r3:#8B5FA3;
+    --sky-top:#CFE7EE; --sky-bottom:#FBE0C3; --scene-fig:#5B4A63; --scene-sun:#F6B35C; --scene-moon:#F3ECD9;
+    --shadow:0 1px 2px rgba(30,25,15,.05), 0 8px 22px rgba(30,25,15,.06);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#181613; --panel:#211E1A; --panel2:#252119;
+      --ink:#F1EDE3; --ink2:#C9C3B4; --ink3:#8D8777;
+      --line:#3A3529; --accent:#E08A55; --accent-bg:#3A2A1C;
+      --star:#E08A55; --tk:#8D8777;
+      --land:#2B2A20; --land-line:#453F2C; --river:#2E4550;
+      --r2:#6FBBB2; --r3:#B98FD1;
+      --sky-top:#1D1830; --sky-bottom:#453655; --scene-fig:#120D1A; --scene-moon:#F3ECD9;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 22px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#181613; --panel:#211E1A; --panel2:#252119;
+    --ink:#F1EDE3; --ink2:#C9C3B4; --ink3:#8D8777;
+    --line:#3A3529; --accent:#E08A55; --accent-bg:#3A2A1C;
+    --star:#E08A55; --tk:#8D8777;
+    --land:#2B2A20; --land-line:#453F2C; --river:#2E4550;
+    --r2:#6FBBB2; --r3:#B98FD1;
+    --sky-top:#1D1830; --sky-bottom:#453655; --scene-fig:#120D1A; --scene-moon:#F3ECD9;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 22px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:15.5px; line-height:1.6; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:640px; margin:0 auto; padding:0 0 60px;}
+  a{color:inherit;}
+  h1,h2,h3{margin:0; text-wrap:balance;}
+
+  /* ---- hero scene 插画 ---- */
+  .hero-scene{margin:0; line-height:0;}
+  .hero-scene svg{display:block; width:100%; height:auto;}
+  .scene-cloud{fill:#FFFFFF; opacity:.7;}
+  .scene-ridge{fill:var(--scene-fig); opacity:.3;}
+  .scene-fig{fill:var(--scene-fig);}
+  .scene-fig line{stroke:var(--scene-fig); stroke-width:2;}
+  .sun-ico{fill:var(--scene-sun);}
+  .moon-ico{fill:var(--scene-moon); display:none;}
+  .star-ico{fill:var(--scene-moon); opacity:.8; display:none;}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .sun-ico{display:none;}
+    :root:not([data-theme="light"]) .moon-ico,:root:not([data-theme="light"]) .star-ico{display:block;}
+    :root:not([data-theme="light"]) .scene-cloud{opacity:.15;}
+  }
+  :root[data-theme="dark"] .sun-ico{display:none;}
+  :root[data-theme="dark"] .moon-ico,:root[data-theme="dark"] .star-ico{display:block;}
+  :root[data-theme="dark"] .scene-cloud{opacity:.15;}
+
+  .hero{padding:28px 18px 18px;}
+  .hero .eyebrow{font-size:12px; font-weight:700; letter-spacing:.1em; color:var(--accent); text-transform:uppercase;}
+  .hero h1{font-size:26px; font-weight:800; margin-top:6px;}
+  .hero .meta{margin-top:6px; font-size:13px; color:var(--ink2);}
+  .badges{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;}
+  .badge{font-size:12px; padding:4px 9px; border-radius:99px; background:var(--panel2); border:1px solid var(--line); color:var(--ink2);}
+  .badge.ok{color:var(--accent); border-color:var(--accent-bg); background:var(--accent-bg);}
+
+  /* ---- NOW card ---- */
+  .now{margin:0 18px 18px; padding:16px 16px 14px; background:var(--panel); border:1px solid var(--line);
+    border-radius:14px; box-shadow:var(--shadow);}
+  .now .tag{display:flex; align-items:center; gap:7px; font-size:11.5px; font-weight:700; letter-spacing:.08em;
+    color:var(--accent); text-transform:uppercase;}
+  .now .dot{width:7px; height:7px; border-radius:50%; background:var(--accent); animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:.35;}}
+  .now .title{font-size:17px; font-weight:700; margin-top:8px;}
+  .now .sub{font-size:12.5px; color:var(--ink3); margin-top:2px;}
+  .now .cd{font-variant-numeric:tabular-nums; font-size:22px; font-weight:800; margin-top:10px; letter-spacing:.01em;}
+  .now .todo-link{display:block; margin-top:10px; padding-top:10px; border-top:1px dashed var(--line);
+    font-size:12.5px; color:var(--ink2); text-decoration:none;}
+  .now .todo-link b{color:var(--accent);}
+
+  /* ---- sticky nav ---- */
+  .nav{position:sticky; top:0; z-index:10; display:flex; gap:14px; overflow-x:auto;
+    padding:10px 18px; background:var(--bg); border-bottom:1px solid var(--line); font-size:13px;}
+  .nav a{white-space:nowrap; text-decoration:none; color:var(--ink2); font-weight:600;}
+
+  section{padding:22px 18px 4px;}
+  .sec{font-size:18px; font-weight:800; margin-bottom:12px; display:flex; align-items:baseline; gap:8px;}
+  .sec-sub{font-size:12.5px; color:var(--ink3); margin:-8px 0 14px;}
+
+  /* ---- overview ---- */
+  .route-fig{margin:0;}
+  .route-svg{width:100%; height:auto; display:block; background:var(--panel); border:1px solid var(--line);
+    border-radius:14px; padding:10px; box-shadow:var(--shadow);}
+  .route-svg .sea{fill:var(--river); opacity:.28;}
+  .route-svg .land{fill:var(--land); stroke:var(--land-line); stroke-width:2;}
+  .route-svg .huangpu{fill:none; stroke:var(--river); stroke-width:4; opacity:.75; stroke-linecap:round;}
+  .route-svg .compass line,.route-svg .compass path{stroke:var(--ink3); fill:var(--ink3);}
+  .route-svg .compass text{font-size:11px; font-weight:700; fill:var(--ink3);}
+  .route-svg .flight-ln{stroke:currentColor; stroke-width:1.6; stroke-dasharray:1 5; opacity:.5; fill:none;}
+  .route-svg .flight-lbl{font-size:9.5px; fill:currentColor; opacity:.6;}
+  .route-svg .route{fill:none; stroke-width:3; stroke-linecap:round;}
+  .route-svg .route.r1{stroke:var(--accent);}
+  .route-svg .route.r2{stroke:var(--r2);}
+  .route-svg .route.r3{stroke:var(--r3);}
+  .route-svg .node-halo{fill:var(--panel); opacity:.92;}
+  .route-svg .node{fill:var(--accent);}
+  .route-svg .node.r2{fill:var(--r2);}
+  .route-svg .node.r3{fill:var(--r3);}
+  .route-svg .node-ring{fill:none; stroke:var(--accent); stroke-width:1.5; opacity:.4;}
+  .route-svg .node-day{fill:currentColor; opacity:.6;}
+  .route-svg .node-name{font-size:12px; font-weight:700; fill:currentColor;}
+  .route-svg .node-meta{font-size:9px; fill:currentColor; opacity:.65;}
+  .route-fig figcaption{margin-top:10px; font-size:11.5px; color:var(--ink3); line-height:1.6;}
+  .legend{margin-top:12px; display:flex; flex-direction:column; gap:7px; font-size:12.5px; color:var(--ink2);}
+  .legend .ln{display:inline-block; width:18px; height:0; border-top:3px solid var(--accent); margin-right:8px; vertical-align:2px;}
+  .legend .ln.r2{border-top-color:var(--r2);}
+  .legend .ln.r3{border-top-color:var(--r3);}
+  .legend .ln.flight{border-top:0; border-bottom:2px dashed var(--ink3); height:1px; opacity:.7;}
+
+  /* ---- cards ---- */
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px;
+    box-shadow:var(--shadow); margin-bottom:10px;}
+  .flight .rt{display:flex; justify-content:space-between; align-items:baseline; font-size:15px; font-weight:700;}
+  .flight .det{font-size:12.5px; color:var(--ink2); margin-top:4px;}
+  .booking .bt{display:flex; justify-content:space-between; align-items:baseline; font-size:15px; font-weight:700;}
+  .booking .bd{font-size:12.5px; color:var(--ink2); margin-top:4px; line-height:1.7;}
+  .booking .bd b{color:var(--ink);}
+
+  /* ---- day cards ---- */
+  .card.day{padding:0; overflow:hidden;}
+  .day-head{display:flex; align-items:center; gap:12px; padding:14px 16px; cursor:pointer; user-select:none;}
+  .day-num{display:flex; flex-direction:column; align-items:center; line-height:1.1; flex:none;}
+  .day-num .d{font-size:17px; font-weight:800;}
+  .day-num .w{font-size:10.5px; color:var(--ink3);}
+  .day-title{font-size:14.5px; font-weight:700;}
+  .day-route{font-size:12px; color:var(--ink3); margin-top:2px;}
+  .day-toggle{margin-left:auto; flex:none; width:22px; height:22px; display:flex; align-items:center;
+    justify-content:center; color:var(--ink3); font-size:13px; transition:transform .2s;}
+  .card.day.collapsed .day-toggle{transform:rotate(-90deg);}
+  .card.day.collapsed .daymap,.card.day.collapsed .day-body{display:none;}
+
+  .daymap-bar{display:flex; align-items:center; gap:10px; padding:10px 16px 10px; flex-wrap:wrap;}
+  .dm-toggle{font-size:12px; font-weight:600; color:var(--accent); background:var(--accent-bg); border:0;
+    border-radius:99px; padding:5px 11px; cursor:pointer;}
+  .dm-note{font-size:11.5px; color:var(--ink3);}
+  .dm-go{margin-left:auto; font-size:12px; color:var(--ink2); text-decoration:none;}
+  .dm-frame{display:none; padding:0 16px 10px;}
+  .dm-frame.open{display:block;}
+  .dm-frame svg{width:100%; height:auto; display:block; background:var(--panel2); border-radius:10px; border:1px solid var(--line);}
+  .dm-map-ln{stroke:var(--accent); stroke-width:2.5; fill:none; stroke-dasharray:5 4; stroke-linecap:round;}
+  .dm-map-node{fill:var(--accent);}
+  .dm-map-lbl{font-size:11px; font-weight:700; fill:currentColor;}
+  .dm-map-meta{font-size:9.5px; fill:currentColor; opacity:.65;}
+
+  .day-body{padding:4px 16px 14px; border-top:1px solid var(--line);}
+  .tl{display:flex; gap:12px; padding:10px 0; border-bottom:1px dashed var(--line);}
+  .tl:last-child{border-bottom:0;}
+  .tl .t{flex:none; width:42px; font-size:12px; font-weight:700; color:var(--ink3); padding-top:1px;}
+  .tl .tx{font-size:13.5px;}
+  .tl small{display:block; margin-top:3px; font-size:12px; color:var(--ink2); line-height:1.55;}
+  .tl-gap{display:flex; align-items:center; gap:12px; padding:3px 0;}
+  .tl-gap .gt{flex:none; width:42px; display:flex; justify-content:center;}
+  .tl-gap .gt::before{content:''; width:1px; height:18px; background:var(--line);}
+  .tl-gap .chip{font-size:11px; color:var(--ink3); background:var(--panel2); border:1px solid var(--line);
+    border-radius:99px; padding:3px 11px;}
+  .pin{color:var(--accent); text-decoration:underline dotted; text-underline-offset:2px;}
+  .tag{display:inline-block; font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:99px; margin-left:4px;}
+  .tag.star{background:var(--accent-bg); color:var(--accent);}
+  .tag.tk{background:var(--panel2); color:var(--tk); border:1px solid var(--line);}
+
+  .info-btn{font-family:inherit; font-size:11px; line-height:1; font-weight:700; color:var(--accent);
+    background:var(--accent-bg); border:0; border-radius:50%; width:17px; height:17px; padding:0;
+    margin-left:3px; cursor:pointer; vertical-align:2px;}
+  .info-btn[aria-expanded="true"]{background:var(--accent); color:var(--panel);}
+  .info-panel{margin-top:6px; padding:8px 10px; background:var(--panel2); border-radius:9px;
+    font-size:12px; line-height:1.6; color:var(--ink2);}
+  .info-panel p{margin:0;}
+
+  .tl.hotel .tx{color:var(--ink2);}
+  .tl.hotel b{color:var(--ink);}
+  .tl.hotel .sub{display:block; margin-top:3px; font-size:12px; color:var(--ink3); line-height:1.6;}
+
+  /* ---- todo 纯列表 ---- */
+  .todo-group h3{font-size:13px; color:var(--ink3); margin:16px 0 8px;}
+  .todo-group h3:first-child{margin-top:0;}
+  .todo-item{display:flex; gap:10px; padding:9px 0; border-bottom:1px dashed var(--line);}
+  .todo-item:last-child{border-bottom:0;}
+  .todo-item .idx{flex:none; width:20px; height:20px; margin-top:1px; border-radius:6px;
+    background:var(--accent-bg); color:var(--accent); font-size:11.5px; font-weight:800;
+    display:flex; align-items:center; justify-content:center;}
+  .todo-item .name{font-size:13.5px; font-weight:600;}
+  .todo-item .det{font-size:12px; color:var(--ink2); margin-top:3px; line-height:1.55;}
+
+  ul.tips{margin:0; padding-left:18px; font-size:13px; color:var(--ink2); line-height:1.8;}
+
+  footer{padding:24px 18px 36px; font-size:11.5px; color:var(--ink3); border-top:1px solid var(--line); margin-top:10px;}
+</style>
 </head>
 <body>
-<main style="text-align:center">
-<h1>🚄 上海三日 · 2027 元旦</h1>
-<p>行程制作中，敬请期待 —— 2027.1.1 – 1.3 · 2 人行</p>
-</main>
+<div class="wrap">
+
+  <!-- ============ 顶部插画：东方明珠 + 上海中心 + 金茂 + 外滩钟楼 ============ -->
+  <figure class="hero-scene">
+    <svg viewBox="0 0 800 240" role="img" aria-label="东方明珠、上海中心、金茂大厦与外滩钟楼剪影组成的上海主题插画，背景是黄浦江天际线与云层">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" style="stop-color:var(--sky-top)"/>
+          <stop offset="100%" style="stop-color:var(--sky-bottom)"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="800" height="240" fill="url(#skyGrad)"/>
+
+      <!-- 云 -->
+      <g class="scene-cloud">
+        <g transform="translate(210,50)"><ellipse cx="0" cy="0" rx="26" ry="13"/><ellipse cx="22" cy="4" rx="20" ry="11"/><ellipse cx="-20" cy="5" rx="18" ry="10"/></g>
+        <g transform="translate(500,36)"><ellipse cx="0" cy="0" rx="24" ry="12"/><ellipse cx="20" cy="4" rx="18" ry="10"/><ellipse cx="-18" cy="4" rx="16" ry="9"/></g>
+        <g transform="translate(690,62)"><ellipse cx="0" cy="0" rx="22" ry="11"/><ellipse cx="18" cy="4" rx="16" ry="9"/></g>
+      </g>
+
+      <!-- 太阳 / 月亮与星星 -->
+      <circle class="sun-ico" cx="112" cy="56" r="29"/>
+      <g class="moon-ico">
+        <path d="M110,32 a26,26 0 1 0 2,48 a21,21 0 1 1 -2,-48 Z"/>
+      </g>
+      <g class="star-ico">
+        <circle cx="330" cy="30" r="2"/><circle cx="560" cy="24" r="1.6"/>
+        <circle cx="615" cy="46" r="2.2"/><circle cx="200" cy="22" r="1.6"/><circle cx="430" cy="58" r="1.8"/>
+      </g>
+
+      <!-- 远处天际线 -->
+      <path class="scene-ridge" d="M0,176 L70,150 L120,168 L190,140 L260,170 L330,150 L400,172 L470,148 L540,170 L610,150 L680,168 L750,152 L800,164 L800,240 L0,240 Z"/>
+
+      <!-- 东方明珠塔 -->
+      <g class="scene-fig">
+        <rect x="146" y="118" width="8" height="86"/>
+        <circle cx="150" cy="112" r="20"/>
+        <rect x="144" y="72" width="12" height="18"/>
+        <circle cx="150" cy="62" r="13"/>
+        <line x1="150" y1="49" x2="150" y2="26"/><circle cx="150" cy="24" r="3"/>
+        <path d="M132,196 L134,204 L166,204 L168,196 Z"/>
+      </g>
+
+      <!-- 上海中心大厦（螺旋收顶） -->
+      <g class="scene-fig">
+        <path d="M300,204 L306,110 L314,92 L322,110 L328,204 Z"/>
+        <path d="M303,128 L325,140 M302,148 L326,160 M301,168 L327,180" stroke="var(--scene-fig)" stroke-width="2" fill="none"/>
+        <line x1="314" y1="92" x2="314" y2="80"/><circle cx="314" cy="78" r="2.4"/>
+      </g>
+
+      <!-- 金茂大厦（阶梯收顶） -->
+      <g class="scene-fig">
+        <rect x="368" y="150" width="34" height="54"/>
+        <rect x="374" y="124" width="22" height="28"/>
+        <rect x="379" y="104" width="12" height="22"/>
+        <path d="M379,104 L385,92 L391,104 Z"/>
+      </g>
+
+      <!-- 外滩海关钟楼 -->
+      <g class="scene-fig">
+        <rect x="530" y="156" width="56" height="48"/>
+        <rect x="542" y="128" width="32" height="30"/>
+        <rect x="550" y="112" width="16" height="18"/>
+        <path d="M548,112 L558,100 L568,112 Z"/>
+        <line x1="558" y1="100" x2="558" y2="90"/><circle cx="558" cy="88" r="2.6"/>
+        <circle cx="558" cy="140" r="6" fill="var(--sky-top)"/>
+        <line x1="558" y1="140" x2="558" y2="135" stroke="var(--scene-fig)" stroke-width="1.4"/>
+        <line x1="558" y1="140" x2="562" y2="140" stroke="var(--scene-fig)" stroke-width="1.4"/>
+      </g>
+
+      <!-- 两侧的梧桐树，做画面边框 -->
+      <g class="scene-fig">
+        <circle cx="26" cy="176" r="40"/><circle cx="62" cy="196" r="30"/>
+        <rect x="40" y="200" width="10" height="26"/>
+        <circle cx="774" cy="180" r="38"/><circle cx="740" cy="200" r="28"/>
+        <rect x="752" y="202" width="10" height="24"/>
+      </g>
+
+      <!-- 地面 -->
+      <rect class="scene-fig" x="0" y="216" width="800" height="24"/>
+    </svg>
+  </figure>
+
+  <!-- ============ Hero ============ -->
+  <header class="hero">
+    <div class="eyebrow">TRAVEL BOOK · 上海 Citywalk</div>
+    <h1>🏮 上海元旦三日</h1>
+    <div class="meta">2027.1.1 – 1.3 · 2 人 · 广州进出 · 1 号浦东进 / 3 号虹桥出</div>
+    <div class="badges">
+      <span class="badge">✈️ 机票待订</span>
+      <span class="badge ok">🏨 酒店已订</span>
+      <span class="badge">🎫 迪士尼门票待购</span>
+    </div>
+  </header>
+
+  <!-- ============ NOW 卡片 ============ -->
+  <div class="now">
+    <div class="tag"><span class="dot"></span>此刻关注 · NOW</div>
+    <div class="title" id="nowTitle">—</div>
+    <div class="sub" id="nowMeta"></div>
+    <div class="cd" id="nowCd">—</div>
+    <a class="todo-link" href="#todo" id="nowTodo">当前待办：<b>订机票（去程 HU7131 / 返程 MU9199）</b></a>
+  </div>
+
+  <!-- ============ 顶部锚点导航 ============ -->
+  <nav class="nav">
+    <a href="#overview">总览</a>
+    <a href="#bookings">交通·住宿</a>
+    <a href="#days">每日行程</a>
+    <a href="#todo">待办清单</a>
+    <a href="#tips">贴士</a>
+  </nav>
+
+  <!-- ============ 行程总览 ============ -->
+  <section id="overview">
+    <h2 class="sec">🗺️ 行程总览</h2>
+    <div class="sec-sub">住在川沙 · 1 号市区 Citywalk · 2 号迪士尼整天 · 3 号愚园路收尾直奔虹桥</div>
+    <figure class="route-fig">
+      <svg class="route-svg" viewBox="0 0 600 320" role="img"
+        aria-label="上海地图：1月1日从浦东机场入境住川沙，逛外滩福州路与衡复街区；1月2日迪士尼整天；1月3日上午愚园路，下午从虹桥机场飞离">
+        <!-- 东海/长江口水面 -->
+        <path class="sea" d="M435,0 L600,0 L600,320 L330,320 C360,290 390,258 405,225 C422,188 430,150 432,110 C433,72 434,34 435,0 Z"/>
+        <!-- 陆地轮廓：长江口南岸 + 东海岸线 + 杭州湾北岸 -->
+        <path class="land" d="M0,28 C80,14 200,8 320,14 C370,17 408,28 432,58 C450,82 442,112 436,140
+          C430,172 420,200 398,228 C372,262 340,290 306,312 L0,312 Z"/>
+        <!-- 黄浦江 -->
+        <path class="huangpu" d="M228,52 C218,72 208,88 202,104 C196,120 200,132 194,142 C186,156 178,168 176,182"/>
+
+        <!-- 指北针 -->
+        <g class="compass" transform="translate(46,60)">
+          <line x1="0" y1="16" x2="0" y2="-14"/>
+          <path d="M0,-14 L-5,-4 L5,-4 Z"/>
+          <text x="0" y="30" text-anchor="middle">北</text>
+        </g>
+
+        <!-- 航段虚线 -->
+        <path class="flight-ln" d="M560,150 L428,178"/>
+        <text class="flight-lbl" x="470" y="146">✈ 1/1 09:20 广州飞来</text>
+        <path class="flight-ln" d="M110,132 L18,118"/>
+        <text class="flight-lbl" x="20" y="110">✈ 1/3 17:30 飞回广州</text>
+
+        <!-- Day 1 川沙 → 外滩/福州路 → 衡复 -->
+        <path class="route r1" d="M332,126 Q268,96 208,100"/>
+        <path class="route r1" d="M198,106 Q182,110 176,122"/>
+        <!-- Day 2 川沙 → 迪士尼 -->
+        <path class="route r2" d="M336,136 Q322,152 316,166"/>
+        <!-- Day 3 川沙 → 愚园路 → 虹桥 -->
+        <path class="route r3" d="M330,120 Q244,110 168,110"/>
+        <path class="route r3" d="M158,114 Q120,118 100,128"/>
+
+        <!-- 浦东机场：到达 -->
+        <circle class="node-halo" cx="416" cy="182" r="10"/>
+        <circle class="node-day" cx="416" cy="182" r="5"/>
+        <text class="node-name" x="416" y="202" text-anchor="middle">浦东机场</text>
+        <text class="node-meta" x="416" y="214" text-anchor="middle">1/1 09:20 到</text>
+
+        <!-- 酒店·川沙：住2晚 -->
+        <circle class="node-halo" cx="330" cy="130" r="15"/>
+        <circle class="node-ring" cx="330" cy="130" r="13"/>
+        <circle class="node" cx="330" cy="130" r="7"/>
+        <text class="node-name" x="330" y="104" text-anchor="middle">轻居酒店 · 川沙</text>
+        <text class="node-meta" x="330" y="92" text-anchor="middle">1.1–1.3 · 夜2</text>
+
+        <!-- 迪士尼：Day 2 -->
+        <circle class="node-halo" cx="314" cy="172" r="11"/>
+        <circle class="node r2" cx="314" cy="172" r="6"/>
+        <text class="node-name" x="314" y="192" text-anchor="middle">迪士尼</text>
+        <text class="node-meta" x="314" y="204" text-anchor="middle">Day 2 · 整天</text>
+
+        <!-- 外滩·福州路：Day 1 -->
+        <circle class="node-halo" cx="198" cy="98" r="10"/>
+        <circle class="node-day" cx="198" cy="98" r="5"/>
+        <text class="node-name" x="198" y="86" text-anchor="middle">外滩 · 福州路</text>
+        <text class="node-meta" x="198" y="75" text-anchor="middle">Day 1 下午</text>
+
+        <!-- 衡复街区：Day 1 傍晚 -->
+        <circle class="node-halo" cx="176" cy="126" r="10"/>
+        <circle class="node-day" cx="176" cy="126" r="5"/>
+        <text class="node-name" x="176" y="142" text-anchor="middle">衡复街区</text>
+        <text class="node-meta" x="176" y="154" text-anchor="middle">Day 1 咖啡·晚餐</text>
+
+        <!-- 愚园路：Day 3 -->
+        <circle class="node-halo" cx="158" cy="108" r="10"/>
+        <circle class="node-day" cx="158" cy="108" r="5"/>
+        <text class="node-name" x="142" y="96" text-anchor="middle">愚园路</text>
+        <text class="node-meta" x="142" y="85" text-anchor="middle">Day 3 上午</text>
+
+        <!-- 虹桥机场：离境 -->
+        <circle class="node-halo" cx="96" cy="130" r="10"/>
+        <circle class="node-day" cx="96" cy="130" r="5"/>
+        <text class="node-name" x="96" y="150" text-anchor="middle">虹桥T2</text>
+        <text class="node-meta" x="96" y="162" text-anchor="middle">1/3 17:30 起飞</text>
+      </svg>
+      <figcaption>地形为简化示意，不代表精确测绘边界；实际换乘请以当天高德地图导航为准。</figcaption>
+    </figure>
+    <div class="legend">
+      <div><span class="ln flight"></span>飞行段 · 1/1 CAN→PVG（待订）/ 1/3 SHA→CAN（待订）</div>
+      <div><span class="ln r1"></span>Day 1 · 1/1 川沙 → 外滩·福州路 → 衡复街区 · 地铁 2 号线约 1 小时</div>
+      <div><span class="ln r2"></span>Day 2 · 1/2 川沙 → 迪士尼 · 酒店免费班车/打车约 20 分钟</div>
+      <div><span class="ln r3"></span>Day 3 · 1/3 川沙 → 愚园路 → 虹桥 T2 · 地铁 2 号线直达</div>
+    </div>
+  </section>
+
+  <!-- ============ 交通 · 住宿 · 门票 ============ -->
+  <section id="bookings">
+    <h2 class="sec">🧾 已确认的交通与住宿</h2>
+    <div class="sec-sub">确认号等敏感信息不写在页面上，只写「见订单」</div>
+
+    <div class="card flight">
+      <div class="rt"><span>CAN → PVG · 去程</span><span>1/1 周五</span></div>
+      <div class="det">海航 HU7131 · 07:05 白云T3 → 09:20 浦东T2 · 波音737 · 2 人</div>
+      <div class="det"><span class="tag tk">⏳ 待出票</span> 早上 7 点的航班，1/1 凌晨 5 点前要到白云机场</div>
+    </div>
+    <div class="card flight">
+      <div class="rt"><span>SHA → CAN · 返程</span><span>1/3 周日</span></div>
+      <div class="det">东航 MU9199 · 17:30 虹桥T2 → 20:15 白云T3 · C919 · 2 人</div>
+      <div class="det"><span class="tag tk">⏳ 待出票</span> 建议当天 15:30 前抵达虹桥T2</div>
+    </div>
+
+    <div class="card booking">
+      <div class="bt"><span>🏨 上海国际旅游度假区新川路轻居酒店</span><span class="tag star">✓ 已订</span></div>
+      <div class="bd">
+        <b>地址：</b>浦东新区川沙新镇新川路 399 弄 37 号 · <a class="pin" href="https://uri.amap.com/search?keyword=%E4%B8%8A%E6%B5%B7%E5%9B%BD%E9%99%85%E6%97%85%E6%B8%B8%E5%BA%A6%E5%81%87%E5%8C%BA%E6%96%B0%E5%B7%9D%E8%B7%AF%E8%BD%BB%E5%B1%85%E9%85%92%E5%BA%97&src=tripbook&callnative=1" target="_blank" rel="noopener">高德导航</a><br>
+        <b>电话：</b>021-58302698<br>
+        <b>入住：</b>1/1（周五）14:00 后 · <b>离店：</b>1/3（周日）12:00 前 · 2 晚<br>
+        <b>房型：</b>舒适大床房 1 间 · 1.8 米大床 · 19–21㎡ · 有窗 · 可住 2 人<br>
+        <b>价格：</b>¥747.88 · 1/1 当天 12:00 前可免费取消 · 订单号见携程 App<br>
+        <b>加分项：</b>✓ 免费机场接送机 · ✓ 免费迪士尼班车（住客评价说早上 6 点就有车）· 地铁 2 号线川沙站步行约 10 分钟
+      </div>
+    </div>
+
+    <div class="card booking">
+      <div class="bt"><span>🎫 上海迪士尼乐园门票</span><span class="tag tk">⏳ 待购买</span></div>
+      <div class="bd">
+        <b>日期：</b>1/2（周六）元旦假期高峰日，成人票约 ¥475–719/人<br>
+        <b>怎么买：</b>「上海迪士尼度假区」官方 App 或官方小程序，<b>必须至少提前 1 天购买</b>，节假日可能售罄，建议本周内锁定<br>
+        <b>强烈建议同步加购：</b>早享卡约 ¥159/人（提前 1 小时入园，特种兵刷项目核心装备）
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 每日行程 ============ -->
+  <section id="days">
+    <h2 class="sec">📅 每日行程</h2>
+    <div class="sec-sub">所有地名点一下直接唤起高德地图导航</div>
+
+    <!-- ============ Day 1 ============ -->
+    <div class="card day">
+      <div class="day-head">
+        <div class="day-num"><span class="d">1.1</span><span class="w">周五</span></div>
+        <div style="flex:1">
+          <div class="day-title">落地 → 福州路文艺线 → 衡复咖啡馆</div>
+          <div class="day-route">地铁 2 号线 · 川沙 ⇄ 市区 · 步行为主</div>
+        </div>
+        <span class="day-toggle" aria-hidden="true">▾</span>
+      </div>
+
+      <div class="daymap">
+        <div class="daymap-bar">
+          <button class="dm-toggle" type="button">🗺️ 展开今日路线图</button>
+          <span class="dm-note">川沙 → 福州路/外滩 → 衡复 · 地铁约 1 小时</span>
+          <a class="dm-go" href="https://uri.amap.com/navigation?from=121.699153,31.192773,%E8%BD%BB%E5%B1%85%E9%85%92%E5%BA%97&to=121.452000,31.210000,%E6%B0%B8%E5%BA%B7%E8%B7%AF&via=121.480000,31.233000,%E7%A6%8F%E5%B7%9E%E8%B7%AF%7C121.490000,31.240000,%E5%A4%96%E6%BB%A9&mode=car&policy=1&src=tripbook&coordinate=gaode&callnative=1" target="_blank" rel="noopener">高德全天导航 ↗</a>
+        </div>
+        <div class="dm-frame">
+          <svg viewBox="0 0 560 96" role="img" aria-label="1月1日路线示意：酒店出发，地铁到福州路，步行逛外滩，傍晚衡复街区喝咖啡">
+            <path class="dm-map-ln" d="M50,48 L250,48 L390,48 L510,48"/>
+            <circle class="dm-map-node" cx="50" cy="48" r="6"/>
+            <text class="dm-map-lbl" x="50" y="30" text-anchor="middle">轻居酒店</text>
+            <text class="dm-map-meta" x="50" y="70" text-anchor="middle">地铁2号线</text>
+            <circle class="dm-map-node" cx="250" cy="48" r="6"/>
+            <text class="dm-map-lbl" x="250" y="30" text-anchor="middle">福州路</text>
+            <text class="dm-map-meta" x="250" y="70" text-anchor="middle">南京东路站</text>
+            <circle class="dm-map-node" cx="390" cy="48" r="6"/>
+            <text class="dm-map-lbl" x="390" y="30" text-anchor="middle">外滩</text>
+            <text class="dm-map-meta" x="390" y="70" text-anchor="middle">步行可达</text>
+            <circle class="dm-map-node" cx="510" cy="48" r="6"/>
+            <text class="dm-map-lbl" x="510" y="30" text-anchor="middle">衡复街区</text>
+            <text class="dm-map-meta" x="510" y="70" text-anchor="middle">地铁+步行</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="day-body">
+        <div class="tl">
+          <span class="t">07:05</span>
+          <div class="tx">
+            <a class="pin" href="https://uri.amap.com/search?keyword=%E7%99%BD%E4%BA%91%E6%9C%BA%E5%9C%BAT3&src=tripbook&callnative=1" target="_blank" rel="noopener">白云机场T3</a> ✈ HU7131
+            <span class="tag tk">⏳ 待出票</span>
+            <small>凌晨 5 点前到机场，早班机在飞机上补觉；注意部分充电宝禁止携带</small>
+          </div>
+        </div>
+        <div class="tl">
+          <span class="t">09:20</span>
+          <div class="tx">
+            落地 <a class="pin" href="https://uri.amap.com/search?keyword=%E4%B8%8A%E6%B5%B7%E6%B5%A6%E4%B8%9C%E6%9C%BA%E5%9C%BAT2&src=tripbook&callnative=1" target="_blank" rel="noopener">浦东机场T2</a>
+            <small>联系酒店坐免费接机车（发车时间以酒店为准），或磁浮/地铁约 1 小时进市区方向</small>
+          </div>
+        </div>
+        <div class="tl-gap"><span class="gt"></span><span class="chip">🚌 接驳约 40 分钟</span></div>
+        <div class="tl hotel">
+          <span class="t">11:00</span>
+          <div class="tx"><b>轻居酒店寄存行李</b><span class="sub">14:00 才能入住，先把行李寄存前台，地铁 2 号线川沙站出发进市区（约 1 小时），路上解决午饭</span></div>
+        </div>
+        <div class="tl-gap"><span class="gt"></span><span class="chip">🚇 地铁 2 号线 · 川沙 → 南京东路</span></div>
+        <div class="tl">
+          <span class="t">13:30</span>
+          <div class="tx">
+            <a class="pin" href="https://uri.amap.com/search?keyword=%E6%B1%87%E4%B8%B0%E7%BA%B8%E8%A1%8C%20%E7%A6%8F%E5%B7%9E%E8%B7%AF616%E5%8F%B7&src=tripbook&callnative=1" target="_blank" rel="noopener">汇丰纸行</a>
+            <button class="info-btn" type="button" data-target="info-hfeng" aria-expanded="false" aria-label="汇丰纸行简介">ⓘ</button>
+            <span class="tag star">⭐ 文具控</span>
+            <small>福州路的老牌纸品店，和隔壁百新书局连着逛最顺；元旦假期人流会有但店不大，翻翻就出来</small>
+            <div class="info-panel" id="info-hfeng" hidden><p>福州路上的老字号纸行，信笺、钢笔、本册品类很全，是上海文具爱好者的朝圣地之一；隔壁 620 号就是百年书店百新书局，两家可以一起逛。</p></div>
+          </div>
+        </div>
+        <div class="tl-gap"><span class="gt"></span><span class="chip">🚶 步行约 2 分钟</span></div>
+        <div class="tl">
+          <span class="t">14:15</span>
+          <div class="tx">
+            <a class="pin" href="https://uri.amap.com/search?keyword=%E7%99%BE%E6%96%B0%E4%B9%A6%E5%B1%80%20%E7%A6%8F%E5%B7%9E%E8%B7%AF620%E5%8F%B7&src=tripbook&callnative=1" target="_blank" rel="noopener">百新书局</a>
+            <button class="info-btn" type="button" data-target="info-baixin" aria-expanded="false" aria-label="百新书局简介">ⓘ</button>
+            <small>百年老书局，现在主打艺术书和文创；逛完沿福州路往东走 10 分钟就是外滩</small>
+            <div class="info-panel" id="info-baixin" hidden><p>源自 1912 年的老牌书局，历经福州路书肆黄金年代，如今以艺术出版物、原创文创和文具杂货为主，装修保留老上海书香气质。</p></div>
+          </div>
+        </div>
+        <div class="tl-gap"><span class="gt"></span><span class="chip">🚶 步行约 15 分钟</span></div>
+        <div class="tl">
+          <span class="t">15:15</span>
+          <div class="tx">
+            <a class="pin" href="https://uri.amap.com/search?keyword=%E4%B8%AD%E5%9B%BD%E8%AF%81%E5%88%B8%E5%8D%9A%E7%89%A9%E9%A6%86%20%E9%BB%84%E6%B5%A6%E8%B7%AF15%E5%8F%B7&src=tripbook&callnative=1" target="_blank" rel="noopener">中国证券博物馆</a>
+            <button class="info-btn" type="button" data-target="info-zqbwg" aria-expanded="false" aria-label="中国证券博物馆简介">ⓘ</button>
+            <span class="tag tk">🆓 免费 · 需公众号预约</span>
+            <small>就在外滩源的百年浦江饭店里，孔雀厅穹顶超好拍；免费但要提前在公众号预约，逛 40 分钟顺路看外滩江景</small>
+            <div class="info-panel" id="info-zqbwg" hidden><p>馆址是始建于 1846 年的礼查饭店（后名浦江饭店），中国第一盏电灯在这里点亮，1990 年上交所也在此开业。建筑是维多利亚风格，孔雀厅、酒吧厅都值得看。周一闭馆，元旦假期正常开放但需预约。</p></div>
+          </div>
+        </div>
+        <div class="tl-gap"><span class="gt"></span><span class="chip">🚶 外滩江景边走边拍 · 20 分钟</span></div>
+        <div class="tl">
+          <span class="t">16:15</span>
+          <div class="tx">
+            <a class="pin" href="https://uri.amap.com/search?keyword=Aohana%20%E5%8D%97%E6%98%8C%E8%B7%AF328%E5%8F%B7&src=tripbook&callnative=1" target="_blank" rel="noopener">Aohana</a>
+            <span class="tag star">☕ 咖啡</span>
+            <small>南昌路上的日式小馆，从外滩地铁/打车过去；文艺探店第一站，假期可能排队，先到先得</small>
+          </div>
+        </div>
+        <div class="tl-gap"><span class="gt"></span><span class="chip">🚶 衡复街区步行串店 · 灵活安排</span></div>
+        <div class="tl">
+          <span class="t">17:15</span>
+          <div class="tx">
+            <a class="pin" href="https://uri.amap.com/search?keyword=Nunu%20Donut%20%E6%B0%B8%E5%98%89%E8%B7%AF358%E5%8F%B7&src=tripbook&callnative=1" target="_blank" rel="noopener">Nunu Donut</a> →
+            <a class="pin" href="https://uri.amap.com/search?keyword=Folder%20Bakery%26Coffee%20%E4%B9%8C%E9%B2%81%E6%9C%A8%E9%BD%90%E5%8D%97%E8%B7%AF205%E5%8F%B7&src=tripbook&callnative=1" target="_blank" rel="noopener">Folder Bakery</a> →
+            <a class="pin" href="https://uri.amap.com/search?keyword=O.P.S.%20CAFE%20%E5%A4%AA%E5%8E%9F%E8%B7%AF177%E5%BC%84&src=tripbook&callnative=1" target="_blank" rel="noopener">O.P.S. CAFE</a>
+            <span class="tag star">☕ 咖啡巡礼</span>
+            <small>永嘉路—乌鲁木齐南路—太原路一条线走下来；O.P.S. 是上海创意咖啡的天花板，节假日排队可能很长，按体力取舍</small>
+          </div>
+        </div>
+        <div class="tl">
+          <span class="t">18:30</span>
+          <div class="tx">
+            晚餐（二选一）：
+            <a class="pin" href="https://uri.amap.com/search?keyword=%E9%B8%A1%E7%A6%8F%E5%AE%9D%20%E4%B8%87%E7%81%AB%E9%85%92%E5%9C%BA&src=tripbook&callnative=1" target="_blank" rel="noopener">鸡福宝·万火酒场</a> 或
+            <a class="pin" href="https://uri.amap.com/search?keyword=LA%20DIOSA%20%E5%A2%A8%E8%A5%BF%E5%93%A5%E9%A4%90%E5%8E%85%20%E6%96%B0%E4%B9%90%E8%B7%AF82%E5%8F%B7&src=tripbook&callnative=1" target="_blank" rel="noopener">LA DIOSA 墨西哥餐</a>
+            <small>吃完沿永康路消食，顺路看 <a class="pin" href="https://uri.amap.com/search?keyword=TonTon%20%E6%B0%B8%E5%BA%B7%E8%B7%AF176%E5%8F%B7&src=tripbook&callnative=1" target="_blank" rel="noopener">TonTon</a> 和 <a class="pin" href="https://uri.amap.com/search?keyword=0206%20%E6%B0%B8%E5%BA%B7%E8%B7%AF185%E5%8F%B7&src=tripbook&callnative=1" target="_blank" rel="noopener">0206</a>（多半已打烊，白天再来）</small>
+          </div>
+        </div>
+        <div class="tl-gap"><span class="gt"></span><span class="chip">🚇 地铁 2 号线回川沙 · 约 1 小时</span></div>
+        <div class="tl hotel">
+          <span class="t">21:00</span>
+          <div class="tx"><b>夜1 · 轻居酒店</b><span class="sub">早点休息，明天迪士尼要起大早</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ Day 2 ============ -->
+    <div class="card day">
+      <div class="day-head">
+        <div class="day-num"><span class="d">1.2</span><span class="w">周六</span></div>
+        <div style="flex:1">
+          <div class="day-title">迪士尼特种兵 · 开园冲到烟花散场</div>
+          <div class="day-route">酒店班车/打车约 20 分钟 · 全天园区</div>
+        </div>
+        <span class="day-toggle" aria-hidden="true">▾</span>
+      </div>
+
+      <div class="daymap">
+        <div class="daymap-bar">
+          <button class="dm-toggle" type="button">🗺️ 展开今日路线图</button>
+          <span class="dm-note">酒店 → 迪士尼 · 班车/打车约 20 分钟</span>
+          <a class="dm-go" href="https://uri.amap.com/navigation?from=121.699153,31.192773,%E8%BD%BB%E5%B1%85%E9%85%92%E5%BA%97&to=121.662000,31.144000,%E4%B8%8A%E6%B5%B7%E8%BF%AA%E5%A3%AB%E5%B0%BC%E4%B9%90%E5%9B%AD&mode=car&policy=1&src=tripbook&coordinate=gaode&callnative=1" target="_blank" rel="noopener">高德导航 ↗</a>
+        </div>
+        <div class="dm-frame">
+          <svg viewBox="0 0 560 96" role="img" aria-label="1月2日路线示意：酒店班车到迪士尼，开园冲极速光轮，随后顺时针刷项目，晚上城堡看烟花">
+            <path class="dm-map-ln" d="M50,48 L280,48 L510,48"/>
+            <circle class="dm-map-node" cx="50" cy="48" r="6"/>
+            <text class="dm-map-lbl" x="50" y="30" text-anchor="middle">轻居酒店</text>
+            <text class="dm-map-meta" x="50" y="70" text-anchor="middle">班车 07:40</text>
+            <circle class="dm-map-node" cx="280" cy="48" r="6"/>
+            <text class="dm-map-lbl" x="280" y="30" text-anchor="middle">迪士尼安检</text>
+            <text class="dm-map-meta" x="280" y="70" text-anchor="middle">08:00 前排队</text>
+            <circle class="dm-map-node" cx="510" cy="48" r="6"/>
+            <text class="dm-map-lbl" x="510" y="30" text-anchor="middle">城堡烟花</text>
+            <text class="dm-map-meta" x="510" y="70" text-anchor="middle">约 20:30</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="day-body">
+        <div class="tl">
+          <span class="t">07:00</span>
+          <div class="tx">
+            起床出发准备
+            <span class="tag tk">🎫 门票+早享卡需提前买好</span>
+            <small>门票在官方 App 里提前购好；今晚还住这家，行李不用动，轻装带身份证、充电宝、空水杯</small>
+          </div>
+        </div>
+        <div class="tl">
+          <span class="t">07:40</span>
+          <div class="tx">
+            酒店免费班车 → <a class="pin" href="https://uri.amap.com/search?keyword=%E4%B8%8A%E6%B5%B7%E8%BF%AA%E5%A3%AB%E5%B0%BC%E5%BA%A6%E5%81%87%E5%8C%BA&src=tripbook&callnative=1" target="_blank" rel="noopener">迪士尼度假区</a>
+            <span class="tag star">⭐ 必完：创极速光轮</span>
+            <small>班车具体班次前一晚和前台确认；没有班次就打车，约 20 分钟 25 元上下</small>
+          </div>
+        </div>
+        <div class="tl">
+          <span class="t">08:00</span>
+          <div class="tx">
+            安检排队 → 早享卡提前入园
+            <small>开园第一时间在官方 App 绑定门票、领免费预约等候卡；不拍照、不逛米奇大街，直接冲</small>
+          </div>
+        </div>
+        <div class="tl-gap"><span class="gt"></span><span class="chip">🏃 开园冲刺 · 排队最短的黄金 2 小时</span></div>
+        <div class="tl">
+          <span class="t">08:30</span>
+          <div class="tx">
+            <a class="pin" href="https://uri.amap.com/search?keyword=%E5%88%9B%E6%9E%81%E9%80%9F%E5%85%89%E8%BD%AE%20%E4%B8%8A%E6%B5%B7%E8%BF%AA%E5%A3%AB%E5%B0%BC&src=tripbook&callnative=1" target="_blank" rel="noopener">创极速光轮</a>
+            <button class="info-btn" type="button" data-target="info-tron" aria-expanded="false" aria-label="创极速光轮简介">ⓘ</button>
+            <span class="tag star">⭐ 必完项目</span>
+            <small>明日世界的摩托式过山车，开园直奔这里排队最短；有单人通道，122cm 以下不能玩；傍晚灯光亮起后再二刷更燃</small>
+            <div class="info-panel" id="info-tron" hidden><p>上海迪士尼的刺激天花板：跨上摩托造型赛车，从「数字隧道」弹射出去，全程俯趴姿态高速穿越蓝光赛道。开园首小时和夜间排队最短，白天高峰常排 90 分钟以上，有单人通道可以大幅提速。</p></div>
+          </div>
+        </div>
+        <div class="tl">
+          <span class="t">09:15</span>
+          <div class="tx">
+            <a class="pin" href="https://uri.amap.com/search?keyword=%E7%BF%B1%E7%BF%94%E9%A3%9E%E8%B6%8A%E5%9C%B0%E5%B9%B3%E7%BA%BF%20%E4%B8%8A%E6%B5%B7%E8%BF%AA%E5%A3%AB%E5%B0%BC&src=tripbook&callnative=1" target="_blank" rel="noopener">翱翔·飞越地平线</a>
+            <span class="tag star">⭐ 排队天花板</span>
+            <small>5D 环游世界，前排中间视角最佳；这个时段排 30–60 分钟，到中午可能翻倍到 2 小时+</small>
+          </div>
+        </div>
+        <div class="tl">
+          <span class="t">10:15</span>
+          <div class="tx">
+            <a class="pin" href="https://uri.amap.com/search?keyword=%E5%8A%A0%E5%8B%92%E6%AF%94%E6%B5%B7%E7%9B%97%E6%B2%89%E8%90%BD%E5%AE%9D%E8%97%8F%E4%B9%8B%E6%88%98%20%E4%B8%8A%E6%B5%B7%E8%BF%AA%E5%A3%AB%E5%B0%BC&src=tripbook&callnative=1" target="_blank" rel="noopener">加勒比海盗·沉落宝藏之战</a>
+            <small>裸眼 4D 海战船，船体下沉那一刻最震撼，口碑封神；顺路可看《风暴来临》杰克船长特技演出（App 查场次）</small>
+          </div>
+        </div>
+        <div class="tl-gap"><span class="gt"></span><span class="chip">🚶 宝藏湾 → 梦幻世界 · 步行 10 分钟</span></div>
+        <div class="tl">
+          <span class="t">11:15</span>
+          <div class="tx">
+            <a class="pin" href="https://uri.amap.com/search?keyword=%E4%B8%83%E4%B8%AA%E5%B0%8F%E7%9F%AE%E4%BA%BA%E7%9F%BF%E5%B1%B1%E8%BD%A6%20%E4%B8%8A%E6%B5%B7%E8%BF%AA%E5%A3%AB%E5%B0%BC&src=tripbook&callnative=1" target="_blank" rel="noopener">七个小矮人矿山车</a>
+            <small>温和型过山车，有单人通道可以大幅提速；爱丽丝迷宫就在旁边，红皇后座椅是拍城堡的隐藏机位</small>
+          </div>
+        </div>
+        <div class="tl">
+          <span class="t">12:10</span>
+          <div class="tx">
+            午餐 · 错峰简餐
+            <span class="tag tk">💰 园区餐贵，速战速决</span>
+            <small>12 点后是排队最高峰，吃饭别恋战 30 分钟搞定；自带少量未开封零食也行，空水杯可接园区直饮水</small>
+          </div>
+        </div>
+        <div class="tl">
+          <span class="t">13:00</span>
+          <div class="tx">
+            下午灵活档：疯狂动物城·热力追踪 或 雷鸣山漂流
+            <small>打开 App 看实时排队时长，哪个短刷哪个；玩漂流提前备好一次性雨衣；热力追踪是全园顶流，元旦可能排 2 小时+，量力而行</small>
+          </div>
+        </div>
+        <div class="tl">
+          <span class="t">15:30</span>
+          <div class="tx">
+            「迪士尼奇幻冬日巡游」花车
+            <span class="tag tk">❄️ 冬日季限定</span>
+            <small>冬日季期间有换上冬装的迪士尼朋友花车巡游，提前 20–30 分钟在城堡主路卡位；场次以当日 App 为准</small>
+          </div>
+        </div>
+        <div class="tl">
+          <span class="t">16:30</span>
+          <div class="tx">
+            城堡区拍照 + 简餐补给
+            <small>奇想花园小桥是城堡全景机位；旋转木马傍晚亮灯后出片率最高；买杯热饮顶着 1 月的夜风</small>
+          </div>
+        </div>
+        <div class="tl">
+          <span class="t">18:30</span>
+          <div class="tx">
+            创极速光轮 · 夜场二刷
+            <span class="tag star">⭐ 必完保险</span>
+            <small>傍晚以后排队大幅缩短，夜景灯光下的赛道更燃；早上没刷到的话，这里是最后一道保险</small>
+          </div>
+        </div>
+        <div class="tl">
+          <span class="t">19:45</span>
+          <div class="tx">
+            提前占位等烟花
+            <small>奇想花园城堡正前方湖边占位，提前 40–60 分钟；今晚是「奇梦之光幻影秀」烟花+投影+喷泉</small>
+          </div>
+        </div>
+        <div class="tl">
+          <span class="t">20:30</span>
+          <div class="tx">
+            <a class="pin" href="https://uri.amap.com/search?keyword=%E5%A5%87%E6%83%B3%E8%8A%B1%E5%9B%AD%20%E4%B8%8A%E6%B5%B7%E8%BF%AA%E5%A3%AB%E5%B0%BC&src=tripbook&callnative=1" target="_blank" rel="noopener">奇梦之光幻影秀</a>
+            <span class="tag star">⭐ 收官</span>
+            <small>约 20:30 或 21:00 开演，以当日 App 时间表为准；散场人流极大，别急着冲，等 10 分钟再往出口走更从容</small>
+          </div>
+        </div>
+        <div class="tl-gap"><span class="gt"></span><span class="chip">🚐 班车/打车回酒店 · 约 20 分钟</span></div>
+        <div class="tl hotel">
+          <span class="t">21:45</span>
+          <div class="tx"><b>夜2 · 轻居酒店</b><span class="sub">特种兵一天步数 3 万+，泡个脚早点睡</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ Day 3 ============ -->
+    <div class="card day">
+      <div class="day-head">
+        <div class="day-num"><span class="d">1.3</span><span class="w">周日</span></div>
+        <div style="flex:1">
+          <div class="day-title">愚园路静安线 → 虹桥 T2 返程</div>
+          <div class="day-route">地铁 2 号线 · 川沙 → 静安寺 → 虹桥T2 直达</div>
+        </div>
+        <span class="day-toggle" aria-hidden="true">▾</span>
+      </div>
+
+      <div class="daymap">
+        <div class="daymap-bar">
+          <button class="dm-toggle" type="button">🗺️ 展开今日路线图</button>
+          <span class="dm-note">川沙 → 愚园路 → 虹桥 · 2 号线全程直达</span>
+          <a class="dm-go" href="https://uri.amap.com/navigation?from=121.699153,31.192773,%E8%BD%BB%E5%B1%85%E9%85%92%E5%BA%97&to=121.336000,31.197000,%E8%99%B9%E6%A1%A5%E6%9C%BA%E5%9C%BAT2&via=121.432000,31.224000,%E6%84%9A%E5%9B%AD%E8%B7%AF&mode=car&policy=1&src=tripbook&coordinate=gaode&callnative=1" target="_blank" rel="noopener">高德全天导航 ↗</a>
+        </div>
+        <div class="dm-frame">
+          <svg viewBox="0 0 560 96" role="img" aria-label="1月3日路线示意：酒店退房带行李，地铁到静安寺寄存，逛愚园路，下午取行李去虹桥机场">
+            <path class="dm-map-ln" d="M50,48 L230,48 L390,48 L510,48"/>
+            <circle class="dm-map-node" cx="50" cy="48" r="6"/>
+            <text class="dm-map-lbl" x="50" y="30" text-anchor="middle">退房</text>
+            <text class="dm-map-meta" x="50" y="70" text-anchor="middle">08:00 · 川沙站</text>
+            <circle class="dm-map-node" cx="230" cy="48" r="6"/>
+            <text class="dm-map-lbl" x="230" y="30" text-anchor="middle">静安寺寄存</text>
+            <text class="dm-map-meta" x="230" y="70" text-anchor="middle">2号线直达</text>
+            <circle class="dm-map-node" cx="390" cy="48" r="6"/>
+            <text class="dm-map-lbl" x="390" y="30" text-anchor="middle">愚园路</text>
+            <text class="dm-map-meta" x="390" y="70" text-anchor="middle">步行串店</text>
+            <circle class="dm-map-node" cx="510" cy="48" r="6"/>
+            <text class="dm-map-lbl" x="510" y="30" text-anchor="middle">虹桥T2</text>
+            <text class="dm-map-meta" x="510" y="70" text-anchor="middle">15:30 前到</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="day-body">
+        <div class="tl">
+          <span class="t">08:00</span>
+          <div class="tx">
+            退房，带行李出发
+            <small>地铁 2 号线川沙站直达静安寺站（约 50 分钟），行李在静安寺站附近寄存点寄存（提前查好一家）</small>
+          </div>
+        </div>
+        <div class="tl-gap"><span class="gt"></span><span class="chip">🚇 地铁 2 号线 · 川沙 → 静安寺 · 约 50 分钟</span></div>
+        <div class="tl">
+          <span class="t">09:15</span>
+          <div class="tx">
+            <a class="pin" href="https://uri.amap.com/search?keyword=BASDBAN%20%E6%84%9A%E5%9B%AD%E8%B7%AF546%E5%8F%B7&src=tripbook&callnative=1" target="_blank" rel="noopener">BASDBAN 愚园路店</a>
+            <span class="tag star">☕ 早餐</span>
+            <small>愚园路网红面包咖啡店，可颂和挞是招牌；节假日开门前就有人排队，排在行程第一站正合适</small>
+          </div>
+        </div>
+        <div class="tl-gap"><span class="gt"></span><span class="chip">🚶 愚园路向西步行 · 10 分钟</span></div>
+        <div class="tl">
+          <span class="t">10:15</span>
+          <div class="tx">
+            <a class="pin" href="https://uri.amap.com/search?keyword=hachi%E5%AE%A2%E5%8E%85%20%E9%95%87%E5%AE%81%E8%B7%AF11%E5%8F%B7&src=tripbook&callnative=1" target="_blank" rel="noopener">hachi 客厅</a>
+            <span class="tag tk">在 4 楼 401 室</span>
+            <small>藏在镇宁路老小区里的咖啡客厅，找门牌要留心；假期可能限流或需预约，到店前先看大众点评营业状态</small>
+          </div>
+        </div>
+        <div class="tl-gap"><span class="gt"></span><span class="chip">🚶 步行约 8 分钟</span></div>
+        <div class="tl">
+          <span class="t">11:15</span>
+          <div class="tx">
+            <a class="pin" href="https://uri.amap.com/search?keyword=BYGL%20MAGIC%20SHOP%20%E5%BA%B7%E5%AE%9A%E8%B7%AF271%E5%8F%B7&src=tripbook&callnative=1" target="_blank" rel="noopener">BYGL MAGIC SHOP</a>
+            <small>康定路里的魔术主题小店，拍照很出片；逛完往延安西路方向走</small>
+          </div>
+        </div>
+        <div class="tl-gap"><span class="gt"></span><span class="chip">🚶 步行约 10 分钟</span></div>
+        <div class="tl">
+          <span class="t">12:00</span>
+          <div class="tx">
+            <a class="pin" href="https://uri.amap.com/search?keyword=%E5%B0%8F%E4%B9%94%E6%B2%BB%E5%92%96%E5%95%A1%E9%A6%86%20%E5%BB%B6%E5%AE%89%E8%A5%BF%E8%B7%AF1782%E5%BC%84&src=tripbook&callnative=1" target="_blank" rel="noopener">小乔治咖啡馆</a>
+            <span class="tag star">☕ 收尾</span>
+            <small>延安西路弄堂小区里的老牌咖啡，喝完这杯刚好收尾；附近吃个简餐当午饭</small>
+          </div>
+        </div>
+        <div class="tl">
+          <span class="t">13:30</span>
+          <div class="tx">
+            取行李，前往虹桥
+            <small>地铁 2 号线静安寺站直达虹桥2号航站楼（约 40 分钟），或打车约 30–45 分钟；周日午后不堵车，但留足余量</small>
+          </div>
+        </div>
+        <div class="tl-gap"><span class="gt"></span><span class="chip">🚇 地铁 2 号线 · 静安寺 → 虹桥T2 · 约 40 分钟</span></div>
+        <div class="tl">
+          <span class="t">15:30</span>
+          <div class="tx">
+            抵达 <a class="pin" href="https://uri.amap.com/search?keyword=%E4%B8%8A%E6%B5%B7%E8%99%B9%E6%A1%A5%E6%9C%BA%E5%9C%BAT2&src=tripbook&callnative=1" target="_blank" rel="noopener">虹桥机场T2</a>
+            <small>国内航班提前 2 小时值机，MU9199 17:30 起飞</small>
+          </div>
+        </div>
+        <div class="tl">
+          <span class="t">17:30</span>
+          <div class="tx">
+            ✈ MU9199（C919）虹桥 → 白云 · 20:15 落地
+            <span class="tag tk">⏳ 待出票</span>
+            <small>坐一次国产大飞机回家，记得选靠窗看机翼</small>
+          </div>
+        </div>
+        <div class="tl hotel">
+          <span class="t">🏠</span>
+          <div class="tx"><b>到广州，旅程结束</b><span class="sub">期待下一次出发</span></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ 待办清单（纯列表；办完一项告诉 AI，由它更新页面） ============ -->
+  <section id="todo">
+    <h2 class="sec">📋 待办清单</h2>
+    <div class="card">
+      <div class="todo-group">
+        <h3>出发前必须完成</h3>
+        <div class="todo-item">
+          <span class="idx">1</span>
+          <div><div class="name">订机票（2 人往返）</div>
+          <div class="det">携程已选中 HU7131（1/1 07:05 白云T3→浦东T2）+ MU9199（1/3 17:30 虹桥T2→白云T3），经济舱约 ¥1170 起/人，尽快下单锁价；早班机建议 12/31 晚订好送机</div></div>
+        </div>
+        <div class="todo-item">
+          <span class="idx">2</span>
+          <div><div class="name">购买迪士尼 1/2 门票 ×2</div>
+          <div class="det">「上海迪士尼度假区」官方 App/小程序，元旦高峰日约 ¥475–719/人，必须至少提前 1 天买，节假日有售罄风险，建议本周内完成</div></div>
+        </div>
+        <div class="todo-item">
+          <span class="idx">3</span>
+          <div><div class="name">加购迪士尼早享卡 ×2</div>
+          <div class="det">约 ¥159/人，提前 1 小时入园，特种兵刷项目必备；和门票同渠道购买</div></div>
+        </div>
+
+        <h3>建议尽早确认</h3>
+        <div class="todo-item">
+          <span class="idx">4</span>
+          <div><div class="name">确认酒店接送班次</div>
+          <div class="det">打 021-58302698 或携程问：① 1/1 上午浦东机场接机班次 ② 1/2 早上迪士尼班车首班时间 ③ 1/3 是否送虹桥</div></div>
+        </div>
+        <div class="todo-item">
+          <span class="idx">5</span>
+          <div><div class="name">预约中国证券博物馆（1/1 参观）</div>
+          <div class="det">免费参观，在官方公众号预约；周一闭馆（1/1 是周五，正常开放），预约 1/1 下午时段</div></div>
+        </div>
+        <div class="todo-item">
+          <span class="idx">6</span>
+          <div><div class="name">下载「上海迪士尼度假区」App 并注册</div>
+          <div class="det">开园后第一时间绑门票、抢免费预约等候卡、查实时排队和演出时间表，全靠它</div></div>
+        </div>
+        <div class="todo-item">
+          <span class="idx">7</span>
+          <div><div class="name">查静安寺站附近行李寄存点（1/3 用）</div>
+          <div class="det">地铁静安寺站出入口周边有多个行李寄存点，提前看好位置和营业时间（18:00 前取）</div></div>
+        </div>
+
+        <h3>随身准备</h3>
+        <div class="todo-item">
+          <span class="idx">8</span>
+          <div><div class="name">装备清单核对</div>
+          <div class="det">身份证原件（迪士尼入园凭证）· 舒适运动鞋（迪士尼一天 3 万步）· 充电宝 · 空水杯 · 一次性雨衣（如玩漂流）· 保暖外套（1 月上海 2–8°C，烟花场夜风冷）· 迪士尼禁带自拍杆、折叠小板凳</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 贴士 ============ -->
+  <section id="tips">
+    <h2 class="sec">💡 贴士</h2>
+    <div class="card">
+      <ul class="tips">
+        <li><b>元旦人流：</b>1/1–1/3 是假期高峰，市区网红咖啡馆（O.P.S.、BASDBAN、hachi 这类小店）可能大排长龙，个别店老板会休假，到店前先看大众点评「营业中」状态，排队太狠就启用备选点位。</li>
+        <li><b>备选点位：</b>收藏夹里没排进主线的几家用作机动——<a class="pin" href="https://uri.amap.com/search?keyword=Trua%20Boo%20%E6%B5%81%E5%BF%83%E5%B7%B4%E6%96%AF%E5%85%8B%20%E4%BA%91%E9%94%A6%E8%B7%AF701%E5%8F%B7&src=tripbook&callnative=1" target="_blank" rel="noopener">Trua Boo 流心巴斯克</a>（云锦路，徐汇滨江）+ <a class="pin" href="https://uri.amap.com/search?keyword=%E4%B8%96%E5%8D%9A%E6%96%87%E5%8C%96%E5%85%AC%E5%9B%AD%20%E6%B5%8E%E5%9D%A4%E8%B7%AF100%E5%8F%B7&src=tripbook&callnative=1" target="_blank" rel="noopener">世博文化公园</a> 可拼半日滨江线；<a class="pin" href="https://uri.amap.com/search?keyword=ANOTHER%20ROOM%20%E5%88%AB%E5%B1%8B%20%E6%B7%AE%E6%B5%B7%E4%B8%AD%E8%B7%AF333%E5%8F%B7&src=tripbook&callnative=1" target="_blank" rel="noopener">ANOTHER ROOM 别屋</a>（新天地广场 3 层）和永康路的 <a class="pin" href="https://uri.amap.com/search?keyword=0206%20%E6%B0%B8%E5%BA%B7%E8%B7%AF185%E5%8F%B7&src=tripbook&callnative=1" target="_blank" rel="noopener">0206</a>、<a class="pin" href="https://uri.amap.com/search?keyword=TonTon%20%E6%B0%B8%E5%BA%B7%E8%B7%AF176%E5%8F%B7&src=tripbook&callnative=1" target="_blank" rel="noopener">TonTon</a> 可在 1/1 或 1/3 顺路补上。</li>
+        <li><b>迪士尼演出时间：</b>烟花「奇梦之光幻影秀」约 20:30/21:00，冬日巡游场次以当日官方 App 时间表为准；雨天室外项目可能临时关闭。</li>
+        <li><b>返程缓冲：</b>1/3 的航班在虹桥，和市区隔着大半个上海——无论地铁还是打车都按「15:30 前必须到机场」倒推安排，宁早勿晚。</li>
+        <li><b>天气：</b>1 月上海湿冷，2–8°C，羽绒服 + 保暖内搭；迪士尼看烟花在户外站 1 小时+，暖宝宝很值。</li>
+        <li><b>隐私提醒：</b>这份行程的链接谁拿到都能打开，机票确认号、迪士尼订单号这类敏感信息不要发到页面上，放在自己的 App 里就好。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>Travel Book · 上海元旦三日 · 2 人行</footer>
+</div>
+
+<script>
+(function(){
+  /* ============ 每日路线图手风琴：点开/收起内嵌 SVG ============ */
+  document.querySelectorAll('.dm-toggle').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var frame=btn.closest('.daymap').querySelector('.dm-frame');
+      frame.classList.toggle('open');
+      btn.textContent = frame.classList.contains('open') ? '🗺️ 收起路线图' : '🗺️ 展开今日路线图';
+    });
+  });
+
+  /* ============ 地点简介展开 ============ */
+  document.querySelectorAll('.info-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var panel=document.getElementById(btn.dataset.target);
+      if(!panel) return;
+      var open=panel.hasAttribute('hidden');
+      if(open){ panel.removeAttribute('hidden'); } else { panel.setAttribute('hidden',''); }
+      btn.setAttribute('aria-expanded', open ? 'true':'false');
+    });
+  });
+
+  /* ============ 每日行程卡折叠 ============ */
+  document.querySelectorAll('.card.day .day-head').forEach(function(head){
+    head.addEventListener('click', function(){
+      head.closest('.card.day').classList.toggle('collapsed');
+    });
+  });
+
+  /* ============ NOW 卡片：自动倒计时到下一个行程事件 ============ */
+  // t 全部带 +08:00 时区偏移（北京时间），跨时区打开页面不会算错
+  var EVENTS=[
+    {t:'2027-01-01T07:05:00+08:00', title:'CAN ✈ PVG · HU7131 起飞', meta:'白云T3 · 提前 2 小时到机场 · 凌晨出发'},
+    {t:'2027-01-01T09:20:00+08:00', title:'落地浦东 T2', meta:'坐酒店免费接机车去川沙'},
+    {t:'2027-01-02T07:40:00+08:00', title:'出发迪士尼 🎢', meta:'酒店班车/打车 · 开园冲刺创极速光轮'},
+    {t:'2027-01-02T20:30:00+08:00', title:'奇梦之光幻影秀 🎆', meta:'城堡烟花 · 时间以当日 App 为准'},
+    {t:'2027-01-03T13:30:00+08:00', title:'取行李前往虹桥', meta:'地铁 2 号线静安寺 → 虹桥T2'},
+    {t:'2027-01-03T17:30:00+08:00', title:'SHA ✈ CAN · MU9199 起飞', meta:'虹桥T2 · C919 · 20:15 落地白云'}
+  ];
+
+  function nextEvent(now){
+    for(var i=0;i<EVENTS.length;i++){
+      if(new Date(EVENTS[i].t).getTime() > now) return EVENTS[i];
+    }
+    return null;
+  }
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function tick(){
+    var now=Date.now();
+    var ev=nextEvent(now);
+    if(!ev){
+      document.getElementById('nowTitle').textContent='旅程已结束';
+      document.getElementById('nowMeta').textContent='期待下一次出发';
+      document.getElementById('nowCd').textContent='🎉';
+      return;
+    }
+    document.getElementById('nowTitle').textContent=ev.title;
+    document.getElementById('nowMeta').textContent=ev.meta||'';
+    var diff=Math.max(0, new Date(ev.t).getTime()-now);
+    var s=Math.floor(diff/1000);
+    var d=Math.floor(s/86400); s-=d*86400;
+    var h=Math.floor(s/3600); s-=h*3600;
+    var m=Math.floor(s/60); s-=m*60;
+    var out = d>0 ? (d+'天 '+pad(h)+':'+pad(m)+':'+pad(s)+' 后') : (pad(h)+':'+pad(m)+':'+pad(s)+' 后');
+    document.getElementById('nowCd').textContent=out;
+  }
+  tick(); setInterval(tick, 1000);
+})();
+</script>
 </body>
 </html>
